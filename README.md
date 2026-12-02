@@ -44,6 +44,7 @@ Claude Code: `claude mcp add intellistory --url https://api.intellistory.net/api
 | [`intellistory-ingest`](intellistory-ingest/SKILL.md) | bring in scripts, references, renders, audio, or a whole archive |
 | [`intellistory-masters`](intellistory-masters/SKILL.md) | attach full-quality masters — HDR movies, EXR/DPX sequences — byte-exact push/pull, SDR preview caveats, specs from the file |
 | [`intellistory-artpacks`](intellistory-artpacks/SKILL.md) | production art packs — coverage per sequence, sync from the studio bucket, browse/pull, use as refs |
+| [`intellistory-review`](intellistory-review/SKILL.md) | send work for review: playlists with a brief on every file, upload checks, links that open, verdicts and retakes |
 
 Each skill names the tools it uses. Over MCP you call them directly; from a shell,
 `intellistory <tool> --option value` is the same call — the CLI reads the live tool registry,

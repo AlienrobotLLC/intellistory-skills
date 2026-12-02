@@ -60,6 +60,11 @@
           "name": "artpacks",
           "path": "intellistory-artpacks",
           "invoke": "/intellistory:artpacks"
+        },
+        {
+          "name": "review",
+          "path": "intellistory-review",
+          "invoke": "/intellistory:review"
         }
       ]
     }
