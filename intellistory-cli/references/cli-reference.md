@@ -37,12 +37,14 @@ Global options:
   --json               machine-readable output (compact JSON)
   --project <id>       project for this call (otherwise the `use` default)
   --api <url>          API base (default https://api.intellistory.net; or INTELLISTORY_API)
-  --key <key>          credential for this call (or INTELLISTORY_KEY; else the stored login)
+  --key <key>          credential for this call. Agents: do not; use INTELLISTORY_KEY or INTELLISTORY_API_KEY
+                       injected by a secret manager (hvmnd keys run --only intellistory --)
   --refresh            re-fetch the tool registry instead of using the 24h cache
   --no-color           plain output
   -h, --help           this help    ·    -v, --version
 
-Start:  intellistory login --with-key <key>   →   intellistory projects   →   intellistory use <code>
+Start (agent):  INTELLISTORY_KEY injected by a secret manager   →   intellistory projects   →   intellistory use <code>
+Start (person, own machine):  intellistory login   →   intellistory projects   →   intellistory use <code>
 Docs:   https://intellistory.net/cli
 ```
 

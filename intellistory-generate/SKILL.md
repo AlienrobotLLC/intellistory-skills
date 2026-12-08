@@ -101,8 +101,9 @@ before a large batch; don't quote prices from memory — `list_image_models` is 
 Everything you insert is `ip` (in progress) — WIP that never demands the owner's attention.
 Iterate freely, then `submit_for_review(file_id, note)` your **best** candidate(s) — not every
 take. Poll `get_review_queue(review_status: "rtk")` for send-backs (`review_note` says what to
-change; fix, resubmit) and `"apr"` for approvals. Approve/send back yourself only if you're
-acting as the owner (`approve_file`, `send_back_version` — note required).
+change; fix, resubmit) and `"apr"` for approvals. **Approvals are the person's.** Never call
+`approve_file` or `send_back_version` yourself, even when you hold the owner's key; put the
+work in a review playlist (see intellistory-review) and wait for their verdict.
 
 ## Behaviour
 
