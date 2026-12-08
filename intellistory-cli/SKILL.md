@@ -40,9 +40,15 @@ intellistory whoami            # signed in? which API? default project?
 ```
 
 - `command not found` → `npm i -g intellistory` (Node 18+; no other dependencies).
-- `Not signed in` → ask the user to run **`intellistory login`** (opens the browser, they
-  pick a workspace, done) or, on a headless box, `intellistory login --with-key <key>` with
-  a workspace key from Settings → API keys. Wait for them; don't guess keys.
+- `Not signed in` → the key goes in through the environment, never on a command line:
+  - **Agents never run `intellistory login`** (its session expires under you) and never pass
+    `--key <key>` (it lands in shell history and the process list).
+  - The CLI reads `INTELLISTORY_KEY` or `INTELLISTORY_API_KEY`. On a HVMND seat, wrap each call:
+    `hvmnd keys run --only intellistory -- intellistory <command>`. Anywhere else, have a
+    secret manager inject `INTELLISTORY_KEY` into the process.
+  - No key available → ask the person to set one up (a workspace key from Settings →
+    API keys, stored in their secret manager). Wait for them; never guess a key or ask for
+    one in chat.
 - No default project → `intellistory projects`, then `intellistory use <code|name|id>`.
   From then on every command that takes `project_id` fills it in; `--project <uuid|code|name>`
   overrides for one call.

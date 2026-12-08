@@ -12,7 +12,10 @@ Needs Node 18+. Verify: `intellistory version` → `intellistory 0.x.y (…) bui
 
 ## Step 2 — sign in
 
-Ask the user to run, in their own terminal:
+**If you are an agent with a secret manager (a HVMND seat, for example), skip `login`:** run
+every command as `hvmnd keys run --only intellistory -- intellistory <command>` (the CLI reads
+`INTELLISTORY_KEY` or `INTELLISTORY_API_KEY`). Never run `intellistory login` yourself and never put a key on a command
+line. Otherwise, ask the user to run, in their own terminal:
 
 ```bash
 intellistory login
