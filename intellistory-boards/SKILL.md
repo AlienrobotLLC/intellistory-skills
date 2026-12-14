@@ -24,8 +24,8 @@ The passes are ordered and each consumes what the last produced. Out of order mo
 ```
 script            read_document(script)            nothing downstream improves without one
 structure         run_structure_analysis           acts / scenes; minutes; results in read_big_picture
-breakdown         run_pipeline  — or by hand:      sequences > shots  (+ every character/location called out)
-                  create_sequence / create_shot
+breakdown         create_sequence / create_shot    sequences > shots  (+ every character/location called out)
+                  (or the app's Breakdown button)
 layout            run_layout_pipeline              per-shot camera/lighting/sound/blocking; pass `direction`
 beats + dialogue  write_shot_beats / write_sequence_beats  (IntelliBeat) — timed, compiled to a video prompt
 boards            generate_image(shot_id) per shot · regenerate_sequence for a whole sequence
@@ -34,15 +34,14 @@ animatic          export_animatic(sequence_id)
 
 Then `invalidate_cortex` once.
 
-## Breakdown — two doors, both need a yes
+## Breakdown — confirm before creating
 
-- **`run_pipeline`** runs the chain autonomously on a **dedicated branch** — that's the safety
-  property. Leave `approval_mode: "human"` (the default) so the user sees each stage; `auto`
-  only if they asked. `merge_branch` when they approve; `cancel_pipeline` to stop.
-- **By hand**: `create_sequence(project_id, name, code?)` then `create_shot(project_id,
+- **Over MCP**: `create_sequence(project_id, name, code?)` then `create_shot(project_id,
   sequence_id, name, description, duration_sec, dialogue?)`. Codes derive if you omit them —
   a shot under `sq043` becomes `sq043_sh0010`; the app's breakdown numbers sequences in tens.
   Keep `description` a 1–3 sentence logline: it seeds the prompt.
+- **In the app**: the Breakdown button builds sequences and shots automatically (replacing
+  existing shots). Legacy pipeline state docs can still be cleaned up with `cancel_pipeline`.
 
 A breakdown that replaces existing shots is destructive. On a project that already has
 shots, **show the proposed sequence/shot list and ask** before creating anything, and flag

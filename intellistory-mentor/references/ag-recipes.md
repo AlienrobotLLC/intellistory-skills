@@ -17,20 +17,18 @@ last time you were working the second-act turn." Not "how can I help?"
 ```
 1. read_document(script)          confirm there IS a script
 2. run_structure_analysis         acts / scenes / structure — poll read_big_picture
-3. run_pipeline                   breakdown → layout → boards, on a DEDICATED BRANCH,
-                                  approval_mode "human" so the user sees each stage
-   — or by hand: create_sequence / create_shot, then run_layout_pipeline (pass the
-     user's direction), then generate_image per shot (shot_id) — or
-     regenerate_sequence to board a whole sequence at once (estimate_only first)
-4. merge_branch                   when the user approves what the pipeline made
-5. invalidate_cortex              once, at the end
+3. create_sequence / create_shot  build the sequence and shot list (or use the app's
+                                  Breakdown button) — confirm with the user first
+4. run_layout_pipeline            pass the user's direction (per-shot camera/lighting/blocking)
+5. generate_image / regenerate_sequence  board shots (estimate_only first for regenerate_sequence)
+6. invalidate_cortex              once, at the end
 ```
 
-The app's own Breakdown / Storyboard buttons are not MCP tools — over MCP the
-breakdown happens inside `run_pipeline` (safely, on its branch) or by creating
-sequences and shots yourself. Either way, show the user the sequence/shot list
+The app's own Breakdown / Storyboard buttons are not MCP tools — over MCP, create
+sequences and shots directly with `create_sequence` / `create_shot` (or ask the
+user to run Breakdown in the app). Either way, show the user the sequence/shot list
 before boarding it: a breakdown they didn't agree to is a breakdown they'll want
-undone, and it replaces existing shots.
+undone, and the app's breakdown replaces existing shots.
 
 ## Add a character and keep them consistent
 

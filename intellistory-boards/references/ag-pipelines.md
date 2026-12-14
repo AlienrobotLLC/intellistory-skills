@@ -9,8 +9,8 @@ failing.
 
 ```
 script  →  structure   run_structure_analysis         →  Acts / Scenes, structure read (poll read_big_picture)
-        →  breakdown   run_pipeline  — or by hand:     →  Sequences > Shots
-                       create_sequence / create_shot
+        →  breakdown   create_sequence / create_shot   →  Sequences > Shots
+                       (or the app's Breakdown button)
         →  layout      run_layout_pipeline             →  per-shot camera / lighting / sound / blocking
         →  boards      generate_image (shot_id) or     →  boarded frames, one version per shot
                        regenerate_sequence (whole sequence)
@@ -28,7 +28,7 @@ that will invent shots out of an outline.
 | Pass | Writes | Overwrites? |
 |---|---|---|
 | `run_structure_analysis` | Acts, Scenes, Big Picture structure read | re-runs replace the structure read |
-| breakdown (`run_pipeline`, or the app) | Sequences and Shots | **destructive to existing shots** — `run_pipeline` works on its own branch |
+| breakdown (in-app, or `create_sequence` / `create_shot`) | Sequences and Shots | **in-app breakdown replaces existing shots** |
 | `run_layout_pipeline` | per-shot layout | replaces layout on the shots it touches |
 | `generate_image` / `regenerate_sequence` | new versions | additive — old versions stay |
 
@@ -61,14 +61,9 @@ leave everything else alone):
 
 `clear_layout` exists for when layout is wrong rather than merely old.
 
-## The autonomous pipeline
+## Branch & pipeline cleanup scopes
 
-`run_pipeline` runs the whole chain and **creates a dedicated branch** to do it.
-That's the safety property that makes it usable — it doesn't touch the working
-state. `approval_mode` defaults to `human`; leaving it there means the user sees
-each stage. Set it to `auto` only when the user has asked for that.
-
-Merge with `merge_branch` when they've approved.
+`cancel_pipeline` (for cleaning up legacy pipeline state docs) and `merge_branch` need a key from the **Full Pipeline** preset (`generate:pipeline`, `branches:merge_to_main`).
 
 ## After significant changes
 
