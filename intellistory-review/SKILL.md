@@ -88,6 +88,13 @@ A round gives you:
   estimate first (`estimate_only: true`) and say the price.
 - Send the fixes as the next round, with the earlier take as a reference file.
 
+## How to make a public link
+
+When someone asks for a public link (no login required):
+- **One file, still, video, audio, or 3D model:** call `create_media_link({ file_id })` (use `get_media_link({ code })` to inspect an existing link, `revoke_media_link({ code })` to turn it off early). Hand over the returned `short_url` (not the raw `url`).
+- **A script, outline, premise, or treatment document:** call `create_document_link({ project_id, doc_type })` (manage via `list_document_links` / `revoke_document_link`).
+- **Always hand over the returned `short_url` verbatim on its own line** with no trailing punctuation. Never construct a `/v/` or `/d/` URL by hand or substitute a `*.up.railway.app` host.
+
 ## Don't
 
 - Don't send a file without a brief, or a round with an open check failure.
